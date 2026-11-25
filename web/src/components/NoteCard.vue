@@ -14,9 +14,13 @@ const { t } = useI18n()
 const { updateNote, readNote, deleteNote, pinNote, unpinNote, trashNote, untrashNote } = useNotes()
 const { showToast, dismissToast } = useToast()
 
-const props = defineProps<{
-  noteId: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    noteId: string
+    firstInList?: boolean
+  }>(),
+  { firstInList: false },
+)
 
 const emit = defineEmits<{
   pinned: []
@@ -154,6 +158,11 @@ async function handlePinEvent() {
   }
 }
 
+async function handlePinToTopEvent() {
+  await pinNote(note.value.id)
+  emit('pinned')
+}
+
 async function handleTrashEvent() {
   if (lastToastId) {
     dismissToast(lastToastId)
@@ -199,6 +208,14 @@ async function removeNote() {
           </button>
           <ul class="dropdown-menu dropdown-menu-end">
             <template v-if="!isTrashed">
+              <li
+                v-if="isPinned && !props.firstInList"
+                class="dropdown-item"
+                type="button"
+                @click="handlePinToTopEvent"
+              >
+                {{ t('common.pinToTop') }}
+              </li>
               <li class="dropdown-item" type="button" @click="handlePinEvent">
                 {{ isPinned ? t('common.unpin') : t('common.pin') }}
               </li>

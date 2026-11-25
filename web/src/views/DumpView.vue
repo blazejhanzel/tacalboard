@@ -120,7 +120,7 @@ onMounted(() => {
           v-if="note.pinnedAt == null && (index === 0 || activeNotes[index - 1]?.pinnedAt != null)"
           :text="t('dump.recentNotesSeparator')"
         />
-        <NoteCard :noteId="note.id" @pinned="handleNotePinned" />
+        <NoteCard :noteId="note.id" :firstInList="index === 0" @pinned="handleNotePinned" />
       </template>
       <template v-if="trashedNotes.length > 0">
         <Separator :text="t('dump.recentlyDeletedSeparator')" />
