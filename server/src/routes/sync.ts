@@ -151,7 +151,9 @@ function proceedOutgoingOperations(
           id,
           content,
           created_at AS createdAt,
-          modified_at AS modifiedAt
+          modified_at AS modifiedAt,
+          trashed_at AS trashedAt,
+          pinned_at AS pinnedAt
         FROM notes
         WHERE id = ?
       `,
@@ -242,18 +244,24 @@ function putNote(note: Note) {
       id,
       content,
       created_at,
-      modified_at
-    ) VALUES (?, ?, ?, ?)
+      modified_at,
+      trashed_at,
+      pinned_at
+    ) VALUES (?, ?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET
        content = excluded.content,
        created_at = excluded.created_at,
-       modified_at = excluded.modified_at
+       modified_at = excluded.modified_at,
+       trashed_at = excluded.trashed_at,
+       pinned_at = excluded.pinned_at
   `,
   ).run(
     note.id,
     note.content,
     new Date(note.createdAt).toISOString(),
     new Date(note.modifiedAt).toISOString(),
+    note.trashedAt ? new Date(note.trashedAt).toISOString() : null,
+    note.pinnedAt ? new Date(note.pinnedAt).toISOString() : null,
   );
 }
 
