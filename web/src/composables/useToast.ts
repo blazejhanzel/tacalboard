@@ -7,7 +7,7 @@ export interface ToastCallback {
   label: string
 }
 
-export interface Toast {
+interface Toast {
   id: string
   message: string
   icon: ToastIcon

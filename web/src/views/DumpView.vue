@@ -34,8 +34,6 @@ const trashedNotes = computed(() =>
     .sort((a, b) => b.modifiedAt.getTime() - a.modifiedAt.getTime()),
 )
 
-// TODO: Spiąc cztery tablice do max dwóch trashed i domyślna: posortowana według daty przypięcia a jeśli jest null to według daty modyfikacji
-
 async function addNote() {
   const content = newNote.value.trim()
 
