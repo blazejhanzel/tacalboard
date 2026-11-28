@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import Banner from '@/components/Banner.vue'
 import IconCloudDisabled from '@/components/icons/IconCloudDisabled.vue'
 import IconCloudFilled from '@/components/icons/IconCloudFilled.vue'
 import IconDockLeft from '@/components/icons/IconDockLeft.vue'
@@ -34,9 +35,9 @@ function goBack() {
 </script>
 
 <template>
-  <header class="navbar navbar-expand-lg p-2" :class="{ 'is-scrolled': isScrolled }" id="header">
+  <header class="navbar navbar-expand-lg p-0" :class="{ 'is-scrolled': isScrolled }">
     <div class="container-fluid p-0">
-      <div class="row w-100 m-0 align-items-center">
+      <div class="row w-100 p-2 m-0 align-items-center" id="header">
         <div class="col-2 p-0 d-flex gap-2">
           <button v-if="hasSidebar" class="btn">
             <IconDockLeft />
@@ -90,7 +91,7 @@ function goBack() {
                   <span>{{ t('app.settings') }}</span>
                 </RouterLink>
               </li>
-              <li><hr class="dropdown-divider m-1" /></li>
+              <li><hr class="dropdown-divider m-2" /></li>
               <li>
                 <button
                   class="dropdown-item d-flex gap-2 align-items-center w-100"
@@ -104,17 +105,21 @@ function goBack() {
           </div>
         </div>
       </div>
+      <div class="row w-100 m-0 align-items-center">
+        <Banner />
+      </div>
     </div>
   </header>
 </template>
 
 <style scoped>
-header {
+.navbar {
+  font-weight: bold;
   background-color: var(--adw-window-bg-color);
   z-index: 1050;
 }
 
-header.is-scrolled {
+.navbar.is-scrolled {
   box-shadow:
     0 1px 2px rgb(0 0 0 / 12%),
     0 2px 4px rgb(0 0 0 / 6%);
@@ -122,5 +127,13 @@ header.is-scrolled {
 
 .navbar-brand {
   color: var(--adw-headerbar-fg-color);
+}
+
+.container-fluid {
+  display: block;
+}
+
+#header {
+  height: var(--tcb-header-height);
 }
 </style>
