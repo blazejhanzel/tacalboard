@@ -10,6 +10,7 @@ import IconGoPrevious from '@/components/icons/IconGoPrevious.vue'
 import IconOpenMenu from '@/components/icons/IconOpenMenu.vue'
 import IconUpdate from '@/components/icons/IconUpdate.vue'
 import { useSync } from '@/composables/useSync'
+import { workingMode } from '@/workingMode'
 
 const appMetadata = __APP_METADATA__
 const route = useRoute()
@@ -49,7 +50,7 @@ function goBack() {
         </div>
         <div class="col-2 p-0 d-flex gap-2 justify-content-end">
           <button
-            v-if="showSyncStatus"
+            v-if="showSyncStatus && workingMode !== 'serverless'"
             class="btn"
             :disabled="appMetadata.productionBuild"
             @click="sync.sync"

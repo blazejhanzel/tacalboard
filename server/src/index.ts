@@ -2,12 +2,29 @@ import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import { join } from "node:path";
+import { readFile } from "node:fs/promises";
 import syncRoutes from "./routes/sync.js";
 import statusRoutes from "./routes/status.js";
 
 const app = Fastify({
   logger: true,
 }).withTypeProvider<TypeBoxTypeProvider>();
+
+const indexHtml = (async () => {
+  try {
+    return (
+      await readFile(
+        join(process.cwd(), "..", "web", "dist", "index.html"),
+        "utf-8",
+      )
+    ).replace(
+      "</head>",
+      `<script>window.__WORKING_MODE__ = "self-hosted";</script></head>`,
+    );
+  } catch (error) {
+    app.log.warn({ error }, "Frontend build not found");
+  }
+})();
 
 await app.register(syncRoutes, {
   prefix: "/api/sync",
@@ -33,7 +50,15 @@ app.setNotFoundHandler((request, reply) => {
     });
   }
 
-  return reply.sendFile("index.html");
+  if (!indexHtml) {
+    return reply.code(503).send({
+      statusCode: 503,
+      error: "Service Unavailable",
+      message: "Frontend is not available",
+    });
+  }
+
+  return reply.type("text/html").send(indexHtml);
 });
 
 await app.listen({
