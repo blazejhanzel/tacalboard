@@ -6,6 +6,8 @@ const banner = useBanner().banner
 
 const typeClass = computed(() => {
   switch (banner.value?.type) {
+    case 'basic':
+      return 'alert-secondary'
     case 'info':
       return 'alert-info'
     case 'success':
@@ -50,6 +52,10 @@ const typeClass = computed(() => {
 }
 
 [data-custom-theme='light'] {
+  .alert-secondary {
+    --bs-alert-bg: var(--adw-light-3);
+  }
+
   .alert-info {
     --bs-alert-bg: var(--adw-blue-1);
   }
@@ -68,6 +74,10 @@ const typeClass = computed(() => {
 }
 
 [data-custom-theme='dark'] {
+  .alert-secondary {
+    --bs-alert-bg: color-mix(in srgb, var(--adw-light-5), var(--adw-window-bg-color) 60%);
+  }
+
   .alert-info {
     --bs-alert-bg: color-mix(in srgb, var(--adw-blue-5), var(--adw-window-bg-color) 60%);
   }

@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 
-export type BannerType = 'info' | 'success' | 'warning' | 'error'
+export type BannerType = 'basic' | 'info' | 'success' | 'warning' | 'error'
 
 export interface BannerCallback {
   func: () => void | Promise<void>
@@ -8,38 +8,44 @@ export interface BannerCallback {
 }
 
 interface Banner {
+  id: string
   message: string
   type: BannerType
   callback: BannerCallback | null
 }
 
 const banner = ref<Banner | null>(null)
-
-const priorities: Record<BannerType, number> = {
-  info: 0,
-  success: 1,
-  warning: 2,
-  error: 3,
-}
+const holdedBanners = ref<Banner[]>([])
 
 function setBanner(
   message: string,
-  type: BannerType = 'info',
+  type: BannerType = 'basic',
   callback: BannerCallback | null = null,
-): void {
-  if (banner.value && priorities[type] < priorities[banner.value.type]) {
-    return
+): string {
+  if (banner.value) {
+    holdedBanners.value.push(banner.value)
   }
 
   banner.value = {
+    id: crypto.randomUUID(),
     message,
     type,
     callback,
   }
+
+  return banner.value.id
 }
 
-function dismissBanner(): void {
-  banner.value = null
+function dismissBanner(id: string): void {
+  if (banner.value?.id === id) {
+    banner.value = holdedBanners.value.pop() ?? null
+    return
+  }
+
+  const index = holdedBanners.value.findIndex((banner) => banner.id === id)
+  if (index !== -1) {
+    holdedBanners.value.splice(index, 1)
+  }
 }
 
 export function useBanner() {
