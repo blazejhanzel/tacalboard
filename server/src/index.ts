@@ -10,21 +10,21 @@ const app = Fastify({
   logger: true,
 }).withTypeProvider<TypeBoxTypeProvider>();
 
-const indexHtml = (async () => {
-  try {
-    return (
-      await readFile(
-        join(process.cwd(), "..", "web", "dist", "index.html"),
-        "utf-8",
-      )
-    ).replace(
-      "</head>",
-      `<script>window.__WORKING_MODE__ = "self-hosted";</script></head>`,
-    );
-  } catch (error) {
-    app.log.warn({ error }, "Frontend build not found");
-  }
-})();
+let indexHtml: string | undefined;
+
+try {
+  indexHtml = (
+    await readFile(
+      join(process.cwd(), "..", "web", "dist", "index.html"),
+      "utf-8",
+    )
+  ).replace(
+    "</head>",
+    `<script>window.__WORKING_MODE__ = "self-hosted";</script></head>`,
+  );
+} catch (error) {
+  app.log.warn({ error }, "Frontend build not found");
+}
 
 await app.register(syncRoutes, {
   prefix: "/api/sync",
@@ -37,6 +37,7 @@ await app.register(statusRoutes, {
 await app.register(fastifyStatic, {
   root: join(process.cwd(), "..", "web", "dist"),
   prefix: "/",
+  index: false,
 });
 
 app.setNotFoundHandler((request, reply) => {
