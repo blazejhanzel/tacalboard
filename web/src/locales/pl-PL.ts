@@ -67,4 +67,7 @@ export default {
     dump: 'Stos',
     notepad: 'Notatnik',
   },
+  sync: {
+    workingInOfflineMode: 'Praca w trybie offline',
+  },
 }

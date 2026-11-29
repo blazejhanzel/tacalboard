@@ -32,5 +32,5 @@ export async function registerOperation(
     await db.syncOperations.add(syncOperation)
   })
 
-  useSync().updateSyncStatus()
+  useSync().scheduleSync(5_000)
 }

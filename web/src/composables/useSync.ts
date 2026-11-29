@@ -1,13 +1,42 @@
-import { readonly, ref } from 'vue'
+import { readonly, ref, watch } from 'vue'
 import type { Table } from 'dexie'
+import { i18n } from '@/i18n'
 import { db } from '@/database'
 import { SyncRequestSchema } from '@tacalboard/shared'
 import type { Entity, Note, SyncOperation, SyncRequest } from '@tacalboard/shared'
 import { syncCursor } from './useAppStates'
+import { useBanner } from './useBanner'
 
-export type SyncStatus = 'synced' | 'syncing' | 'not-synced' | 'sync-failed'
+export type SyncStatus = 'idle' | 'syncing' | 'success' | 'error' | 'offline'
 
-const syncStatus = ref<SyncStatus>('synced')
+const t = i18n.global.t
+const { setBanner, dismissBanner } = useBanner()
+
+const syncStatus = ref<SyncStatus>('idle')
+
+let syncInterval: ReturnType<typeof setInterval> | null = null
+let banner: string | null = null
+
+function setStatus(status: SyncStatus) {
+  if (status === syncStatus.value) {
+    return
+  }
+
+  if (status === 'success') {
+    if (banner) {
+      dismissBanner(banner)
+      banner = null
+    }
+  } else if (status === 'error') {
+    isOnline().then((status) => {
+      if (!status) setStatus('offline')
+    })
+  } else if (status === 'offline') {
+    banner ??= setBanner(t('sync.workingInOfflineMode'))
+  }
+
+  syncStatus.value = status
+}
 
 async function sync() {
   if (syncStatus.value === 'syncing') {
@@ -15,23 +44,24 @@ async function sync() {
     return
   }
 
-  syncStatus.value = 'syncing'
+  setStatus('syncing')
 
   try {
     const request = await prepareRequest()
     const response = await sendRequest(request)
 
     if (!response.ok) {
-      throw new Error(`Sync failed: ${response.status}`)
+      setStatus('error')
+      return
     }
 
     // Remove pending syncOperations which were send to server and then proceed response
     await db.syncOperations.bulkDelete(request.operations?.map((op) => op.id!) ?? [])
     await proceedResponse(response)
 
-    await updateSyncStatus() // TODO: Zmienić nazwę albo ogólnie sposób podliczania tego na realtime, ta funkcja jest źle opisana
+    setStatus('success')
   } catch (error) {
-    syncStatus.value = 'sync-failed'
+    setStatus('error')
     throw error
   }
 }
@@ -172,18 +202,54 @@ async function registerDeleteOperation(operation: SyncOperation) {
   await entityTable.delete(operation.entityId)
 }
 
-async function updateSyncStatus() {
-  const count = await db.syncOperations.count()
-
-  if (count > 0) {
-    syncStatus.value = 'not-synced'
-  } else {
-    syncStatus.value = 'synced'
+async function isOnline(): Promise<boolean> {
+  try {
+    const response = await fetch('/api/status', {
+      signal: AbortSignal.timeout(5_000),
+    })
+    return response.ok
+  } catch {
+    return false
   }
 }
 
+function handleVisibilityChange() {
+  if (document.visibilityState === 'hidden') {
+    if (syncInterval) {
+      clearInterval(syncInterval)
+      syncInterval = null
+    }
+
+    sync()
+    return
+  }
+
+  sync().finally(scheduleSync)
+}
+
 function initializeSync() {
-  updateSyncStatus()
+  setStatus('idle')
+
+  document.addEventListener('visibilitychange', handleVisibilityChange)
+
+  isOnline().then((status) => {
+    if (!status) {
+      setStatus('offline')
+    }
+
+    sync().finally(scheduleSync)
+  })
+}
+
+function scheduleSync(delay = 60_000) {
+  if (syncInterval) {
+    clearInterval(syncInterval)
+    syncInterval = null
+  }
+
+  syncInterval = setInterval(() => {
+    sync().finally(scheduleSync)
+  }, delay)
 }
 
 export function useSync() {
@@ -191,6 +257,6 @@ export function useSync() {
     syncStatus: readonly(syncStatus),
     sync,
     initializeSync,
-    updateSyncStatus,
+    scheduleSync,
   }
 }

@@ -66,4 +66,7 @@ export default {
     dump: 'Dump',
     notepad: 'Notepad',
   },
+  sync: {
+    workingInOfflineMode: 'Working in offline mode',
+  },
 }

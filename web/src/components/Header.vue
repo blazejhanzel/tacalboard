@@ -6,12 +6,12 @@ import Banner from '@/components/Banner.vue'
 import IconCloudDisabled from '@/components/icons/IconCloudDisabled.vue'
 import IconCloudFilled from '@/components/icons/IconCloudFilled.vue'
 import IconDockLeft from '@/components/icons/IconDockLeft.vue'
-import IconErrorOutline from './icons/IconErrorOutline.vue'
 import IconGoPrevious from '@/components/icons/IconGoPrevious.vue'
 import IconOpenMenu from '@/components/icons/IconOpenMenu.vue'
 import IconUpdate from '@/components/icons/IconUpdate.vue'
 import { useSync } from '@/composables/useSync'
 import { workingMode } from '@/workingMode'
+import IconCloudOutlineThick from './icons/IconCloudOutlineThick.vue'
 
 const appMetadata = __APP_METADATA__
 const route = useRoute()
@@ -56,10 +56,10 @@ function goBack() {
             :disabled="appMetadata.productionBuild"
             @click="sync.sync"
           >
-            <IconCloudFilled v-if="sync.syncStatus.value === 'synced'" />
+            <IconCloudOutlineThick v-if="sync.syncStatus.value === 'idle'" />
             <IconUpdate v-else-if="sync.syncStatus.value === 'syncing'" />
-            <IconCloudDisabled v-else-if="sync.syncStatus.value === 'not-synced'" />
-            <IconErrorOutline v-else-if="sync.syncStatus.value === 'sync-failed'" />
+            <IconCloudFilled v-else-if="sync.syncStatus.value === 'success'" />
+            <IconCloudDisabled v-else-if="sync.syncStatus.value === 'error' || sync.syncStatus.value === 'offline'" />
           </button>
           <div v-if="showAppMenu" class="dropdown-center">
             <button

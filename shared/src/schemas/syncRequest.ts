@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { NoteSchema, type Note } from "./note.js";
+import { NoteSchema } from "./note.js";
 import { SyncOperationSchema } from "./syncOperation.js";
 
 export const SyncRequestSchema = z.object({
