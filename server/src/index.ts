@@ -40,6 +40,14 @@ await app.register(fastifyStatic, {
   index: false,
 });
 
+app.get("/", async (_request, reply) => {
+  if (!indexHtml) {
+    return reply.code(503).send();
+  }
+
+  return reply.type("text/html").send(indexHtml);
+});
+
 app.setNotFoundHandler((request, reply) => {
   const url = request.raw.url ?? "/";
 
