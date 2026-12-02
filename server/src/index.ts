@@ -6,25 +6,11 @@ import { readFile } from "node:fs/promises";
 import syncRoutes from "./routes/sync.js";
 import statusRoutes from "./routes/status.js";
 
+const frontendDir = join(process.cwd(), "..", "web", "dist", "index.html");
+
 const app = Fastify({
   logger: true,
 }).withTypeProvider<TypeBoxTypeProvider>();
-
-let indexHtml: string | undefined;
-
-try {
-  indexHtml = (
-    await readFile(
-      join(process.cwd(), "..", "web", "dist", "index.html"),
-      "utf-8",
-    )
-  ).replace(
-    "</head>",
-    `<script>window.__WORKING_MODE__ = "self-hosted";</script></head>`,
-  );
-} catch (error) {
-  app.log.warn({ error }, "Frontend build not found");
-}
 
 await app.register(syncRoutes, {
   prefix: "/api/sync",
@@ -41,11 +27,10 @@ await app.register(fastifyStatic, {
 });
 
 app.get("/", async (_request, reply) => {
-  if (!indexHtml) {
-    return reply.code(503).send();
-  }
-
-  return reply.type("text/html").send(indexHtml);
+  return reply
+    .header("Cache-Control", "no-cache")
+    .type("text/html")
+    .sendFile("index.html");
 });
 
 app.setNotFoundHandler((request, reply) => {
@@ -59,15 +44,10 @@ app.setNotFoundHandler((request, reply) => {
     });
   }
 
-  if (!indexHtml) {
-    return reply.code(503).send({
-      statusCode: 503,
-      error: "Service Unavailable",
-      message: "Frontend is not available",
-    });
-  }
-
-  return reply.type("text/html").send(indexHtml);
+  return reply
+    .header("Cache-Control", "no-cache")
+    .type("text/html")
+    .sendFile("index.html");
 });
 
 await app.listen({

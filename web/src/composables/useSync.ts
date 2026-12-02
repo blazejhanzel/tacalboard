@@ -6,6 +6,7 @@ import { SyncRequestSchema } from '@tacalboard/shared'
 import type { Entity, Note, SyncOperation, SyncRequest } from '@tacalboard/shared'
 import { syncCursor } from './useAppStates'
 import { useBanner } from './useBanner'
+import { workingMode } from '@/workingMode'
 
 export type SyncStatus = 'idle' | 'syncing' | 'success' | 'error' | 'offline'
 
@@ -31,7 +32,7 @@ function setStatus(status: SyncStatus) {
     isOnline().then((status) => {
       if (!status) setStatus('offline')
     })
-  } else if (status === 'offline') {
+  } else if (status === 'offline' && workingMode !== 'serverless') {
     banner ??= setBanner(t('sync.workingInOfflineMode'))
   }
 

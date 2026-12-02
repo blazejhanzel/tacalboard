@@ -3,6 +3,7 @@ import { registerSW } from 'virtual:pwa-register'
 import { i18n } from './i18n'
 import { useTheme } from '@/composables/useTheme.ts'
 import { useSync } from '@/composables/useSync.ts'
+import { initializeConfig } from './workingMode.ts'
 
 import '@/assets/theme.scss'
 import 'bootstrap-icons/font/bootstrap-icons.css'
@@ -30,5 +31,7 @@ theme.handleSystemThemeChange()
 
 const sync = useSync()
 sync.initializeSync()
+
+await initializeConfig()
 
 app.mount('#app')
