@@ -6,7 +6,7 @@ import IconErrorOutline from '@/components/icons/IconErrorOutline.vue'
 import IconExclamationMark from '@/components/icons/IconExclamationMark.vue'
 import IconInfoOutline from '@/components/icons/IconInfoOutline.vue'
 
-const { toasts, dismissToast } = useToast()
+const { toasts, showToast, dismissToast } = useToast()
 
 function getIcon(icon: ToastIcon) {
   switch (icon) {
@@ -92,6 +92,12 @@ function getIcon(icon: ToastIcon) {
   .btn-close:focus-visible {
     box-shadow: none !important;
   }
+}
+
+.btn-close :deep(svg) {
+  width: 1rem !important;
+  height: 1rem !important;
+  margin: 0px !important;
 }
 
 .btn-close :deep(svg path) {
