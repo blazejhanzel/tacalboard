@@ -95,8 +95,6 @@ function getIcon(icon: ToastIcon) {
 }
 
 .btn-close :deep(svg) {
-  width: 1rem !important;
-  height: 1rem !important;
   margin: 0px !important;
 }
 
