@@ -22,20 +22,15 @@ const typeClass = computed(() => {
 
 <template>
   <div v-if="banner" class="alert d-flex align-items-center" :class="typeClass" role="alert">
-    <div class="col-2"></div>
-    <div class="col-8 d-flex">
-      <span class="ms-auto me-auto">{{ banner?.message ?? 'null' }}</span>
-    </div>
-    <div class="col-2 d-flex">
-      <button
-        v-if="banner?.callback"
-        class="btn ms-auto me-2"
-        type="button"
-        @click="banner.callback.func"
-      >
-        <span>{{ banner.callback.label }}</span>
-      </button>
-    </div>
+    <span class="alert-message ms-2 me-2">{{ banner?.message ?? 'null' }}</span>
+    <button
+      v-if="banner?.callback"
+      class="btn ms-auto me-2"
+      type="button"
+      @click="banner.callback.func"
+    >
+      <span>{{ banner.callback.label }}</span>
+    </button>
   </div>
 </template>
 
@@ -49,6 +44,18 @@ const typeClass = computed(() => {
   --bs-alert-margin-bottom: 0;
   --bs-alert-border: 0 solid var(--bs-alert-border-color);
   --bs-alert-border-radius: 0;
+
+  .alert-message {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+
+  &:has(button) .alert-message {
+    text-align: left;
+  }
 }
 
 [data-custom-theme='light'] {
@@ -97,6 +104,8 @@ const typeClass = computed(() => {
 
 .btn {
   font-weight: bold;
+  color: white;
+  white-space: nowrap;
   --bs-btn-bg: color-mix(in srgb, transparent, var(--tcb-overlay-color) 6%);
   --tcb-overlay-raised: color-mix(in srgb, transparent, var(--tcb-overlay-color) 8%);
   --tcb-overlay-hover: color-mix(in srgb, transparent, var(--tcb-overlay-color) 10%);
