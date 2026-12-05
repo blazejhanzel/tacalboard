@@ -12,6 +12,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 
 import App from './App.vue'
 import router from './router.ts'
+import { useBackup } from './composables/useBackup.ts'
 
 registerSW({
   onNeedRefresh() {
@@ -33,5 +34,8 @@ const sync = useSync()
 sync.initializeSync()
 
 await initializeConfig()
+
+const backup = useBackup()
+backup.initializeBackup()
 
 app.mount('#app')

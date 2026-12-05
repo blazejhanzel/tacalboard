@@ -125,7 +125,7 @@ button.dropdown-item {
   color: var(--adw-popover-fg-color);
   padding: 0.25rem;
 
-  span {
+  span:not(.badge) {
     font-size: 1rem;
     padding: 0.125rem;
     margin-left: 0.5rem;

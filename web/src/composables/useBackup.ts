@@ -3,9 +3,13 @@ import { db } from '@/database'
 import { registerOperation } from '@/database/syncOperations'
 import { BackupFileSchema, type BackupFile } from '@/schemas/backupFile'
 import { useNotes } from './useNotes'
+import { lastBackup } from './useAppStates'
+
+const BACKUP_REMINDER_INTERVAL = 7 * 24 * 60 * 60 * 1000 // 7 days
 
 const importMode = ref<'replace' | 'append' | null>(null)
 const importFile = ref<File | null>(null)
+const backupReminderActive = ref<boolean>(false)
 
 function download() {
   const { notes } = useNotes()
@@ -22,6 +26,9 @@ function download() {
   a.href = url
   a.download = `tacalboard-${date}.json`
   a.click()
+
+  backupReminderActive.value = false
+  lastBackup.set(new Date())
 
   URL.revokeObjectURL(url)
 }
@@ -60,11 +67,33 @@ async function upload(): Promise<boolean> {
   return true
 }
 
+function checkBackupReminder(): void {
+  const lastBackupAt = lastBackup.state.value
+
+  if (!lastBackupAt || Date.now() - lastBackupAt.getTime() >= BACKUP_REMINDER_INTERVAL) {
+    backupReminderActive.value = true
+  } else {
+    backupReminderActive.value = false
+  }
+}
+
+function initializeBackup(): void {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      checkBackupReminder()
+    }
+  })
+
+  checkBackupReminder()
+}
+
 export function useBackup() {
   return {
     download,
     upload,
+    initializeBackup,
     importMode,
     importFile,
+    backupReminderActive,
   }
 }

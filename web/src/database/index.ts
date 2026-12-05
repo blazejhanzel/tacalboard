@@ -5,7 +5,7 @@ import type { Note, SyncOperation } from '@tacalboard/shared'
 
 interface KeyValuePair {
   key: string
-  value: string | number
+  value: Date | string | number | null
 }
 
 export const db = new Dexie('tacalboard') as Dexie & {

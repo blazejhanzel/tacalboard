@@ -12,12 +12,16 @@ import IconUpdate from '@/components/icons/IconUpdate.vue'
 import { useSync } from '@/composables/useSync'
 import { workingMode } from '@/workingMode'
 import IconCloudOutlineThick from './icons/IconCloudOutlineThick.vue'
+import Badge from './Badge.vue'
+import NotificationDot from './NotificationDot.vue'
+import { useBackup } from '@/composables/useBackup'
 
 const appMetadata = __APP_METADATA__
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
 const sync = useSync()
+const backup = useBackup()
 
 const props = defineProps<{
   isScrolled: boolean
@@ -59,7 +63,9 @@ function goBack() {
             <IconCloudOutlineThick v-if="sync.syncStatus.value === 'idle'" />
             <IconUpdate v-else-if="sync.syncStatus.value === 'syncing'" />
             <IconCloudFilled v-else-if="sync.syncStatus.value === 'success'" />
-            <IconCloudDisabled v-else-if="sync.syncStatus.value === 'error' || sync.syncStatus.value === 'offline'" />
+            <IconCloudDisabled
+              v-else-if="sync.syncStatus.value === 'error' || sync.syncStatus.value === 'offline'"
+            />
           </button>
           <div v-if="showAppMenu" class="dropdown-center">
             <button
@@ -69,6 +75,7 @@ function goBack() {
               aria-expanded="false"
             >
               <IconOpenMenu />
+              <NotificationDot v-if="backup.backupReminderActive.value" color="yellow" />
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
               <li>
@@ -79,6 +86,11 @@ function goBack() {
                   aria-expanded="false"
                 >
                   <span>{{ t('app.backupAndRestore') }}</span>
+                  <Badge
+                    v-if="backup.backupReminderActive.value"
+                    color="yellow"
+                    content="Recommended"
+                  />
                 </RouterLink>
               </li>
               <li>
