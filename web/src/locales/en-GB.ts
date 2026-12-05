@@ -35,6 +35,7 @@ export default {
     import: 'Import',
     pin: 'Pin',
     pinToTop: 'Repin to top',
+    recommended: 'Recommended',
     restore: 'Restore',
     save: 'Save',
     selectFile: 'Select file...',

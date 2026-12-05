@@ -36,6 +36,7 @@ export default {
     import: 'Importuj',
     pin: 'Przypnij',
     pinToTop: 'Przepnij na górę',
+    recommended: 'Zalecane',
     restore: 'Przywróć',
     save: 'Zapisz',
     selectFile: 'Wybierz plik...',

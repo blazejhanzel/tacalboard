@@ -16,7 +16,7 @@ const props = defineProps({
 </script>
 
 <template>
-  <span class="badge">{{ props.content }}</span>
+  <span class="badge mt-auto mb-auto">{{ props.content }}</span>
 </template>
 
 <style scoped>

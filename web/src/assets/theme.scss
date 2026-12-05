@@ -121,6 +121,8 @@ button.dropdown-item {
 }
 
 .dropdown-item {
+  display: flex;
+  vertical-align: center;
   background-color: var(--adw-popover-bg-color);
   color: var(--adw-popover-fg-color);
   padding: 0.25rem;
@@ -130,6 +132,10 @@ button.dropdown-item {
     padding: 0.125rem;
     margin-left: 0.5rem;
     margin-right: 0.5rem;
+  }
+
+  .badge {
+    margin-right: 0.25rem;
   }
 
   &:is(:hover, :focus, :focus-visible, :active) {

@@ -89,7 +89,7 @@ function goBack() {
                   <Badge
                     v-if="backup.backupReminderActive.value"
                     color="yellow"
-                    content="Recommended"
+                    :content="t('common.recommended')"
                   />
                 </RouterLink>
               </li>
