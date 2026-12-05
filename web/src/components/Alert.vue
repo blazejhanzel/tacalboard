@@ -4,18 +4,18 @@ import IconCheckRoundOutline from '@/components/icons/IconCheckRoundOutline.vue'
 import IconErrorOutline from '@/components/icons/IconErrorOutline.vue'
 import IconExclamationMark from '@/components/icons/IconExclamationMark.vue'
 import IconInfoOutline from '@/components/icons/IconInfoOutline.vue'
-
-export type AlertType = 'info' | 'success' | 'warning' | 'error'
+import { getAccentClass, type AccentColor } from '@/composables/useAccent'
 
 const props = defineProps({
-  alertType: {
-    type: String as PropType<AlertType>,
+  color: {
+    type: String as PropType<AccentColor>,
     required: false,
-    default: 'info',
+    default: 'blue',
   },
-  content: {
-    type: String,
-    required: true,
+  icon: {
+    type: String as PropType<'info' | 'success' | 'warning' | 'error' | null>,
+    required: false,
+    default: null,
   },
   dismissible: {
     type: Boolean,
@@ -24,44 +24,49 @@ const props = defineProps({
   },
 })
 
-const properties = (() => {
-  const classes: string[] = []
-  let icon: Component | null = null
-
-  switch (props.alertType) {
+const icon = (() => {
+  switch (props.icon) {
     case 'info':
-      classes.push('alert-info')
-      icon = IconInfoOutline
-      break
+      return IconInfoOutline
     case 'success':
-      classes.push('alert-success')
-      icon = IconCheckRoundOutline
-      break
+      return IconCheckRoundOutline
     case 'warning':
-      classes.push('alert-warning')
-      icon = IconExclamationMark
-      break
+      return IconExclamationMark
     case 'error':
-      classes.push('alert-danger')
-      icon = IconErrorOutline
-      break
+      return IconErrorOutline
   }
 
-  if (props.dismissible) {
-    classes.push('alert-dismissible')
-  }
-
-  return {
-    class: classes.join(' '),
-    icon,
-  }
+  return null
 })()
 </script>
 
 <template>
-  <div class="alert d-flex align-items-center" :class="properties.class" role="alert">
-    <component v-if="properties.icon" :is="properties.icon" />
-    <span class="ms-2">{{ props.content }}</span>
-    <button v-if="props.dismissible" type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  <div
+    class="alert d-flex align-items-center"
+    :class="props.dismissible ? 'alert-dissible' : ''"
+    role="alert"
+  >
+    <component v-if="icon" :is="icon" />
+    <span class="ms-2 me-auto"><slot /></span>
+    <button
+      v-if="props.dismissible"
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="alert"
+      aria-label="Close"
+    ></button>
   </div>
 </template>
+
+<style scoped>
+.alert {
+  border: 1px solid v-bind('`var(${getAccentClass(props.color)})`');
+  color: var(--adw-fg-color);
+  background-color: color-mix(
+    in srgb,
+    v-bind('`var(${getAccentClass(props.color)})`'),
+    transparent 50%
+  );
+  border-radius: var(--adw-border-radius) !important;
+}
+</style>
