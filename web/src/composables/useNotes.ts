@@ -16,6 +16,7 @@ observeNotes().subscribe({
 export function useNotes() {
   return {
     notes,
+    observeNotes,
     createNote,
     readNote: (id: string): ComputedRef<Note> =>
       computed(() => {
