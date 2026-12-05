@@ -2,11 +2,11 @@ import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import { join } from "node:path";
-import { readFile } from "node:fs/promises";
 import syncRoutes from "./routes/sync.js";
 import statusRoutes from "./routes/status.js";
+import { initializeScheduler } from "./tasks/scheduler.js";
 
-const frontendDir = join(process.cwd(), "..", "web", "dist", "index.html");
+const frontendDir = join(process.cwd(), "..", "web", "dist");
 
 const app = Fastify({
   logger: true,
@@ -30,7 +30,7 @@ app.get("/", async (_request, reply) => {
   return reply
     .header("Cache-Control", "no-cache")
     .type("text/html")
-    .sendFile("index.html");
+    .sendFile(join(frontendDir, "index.html"));
 });
 
 app.setNotFoundHandler((request, reply) => {
@@ -47,8 +47,10 @@ app.setNotFoundHandler((request, reply) => {
   return reply
     .header("Cache-Control", "no-cache")
     .type("text/html")
-    .sendFile("index.html");
+    .sendFile(join(frontendDir, "index.html"));
 });
+
+initializeScheduler();
 
 await app.listen({
   port: Number(process.env.PORT ?? 8080),
