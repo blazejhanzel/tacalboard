@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { registerSW } from 'virtual:pwa-register'
 import { i18n } from './i18n'
 import { useTheme } from '@/composables/useTheme.ts'
+import { useTrash } from '@/composables/useTrash.ts'
 import { useSync } from '@/composables/useSync.ts'
 import { initializeConfig } from './workingMode.ts'
 
@@ -24,14 +25,12 @@ registerSW({
 })
 
 const app = createApp(App)
+
 app.use(router)
 app.use(i18n)
 
 const theme = useTheme()
 theme.handleSystemThemeChange()
-
-const sync = useSync()
-sync.initializeSync()
 
 await initializeConfig()
 
@@ -39,3 +38,10 @@ const backup = useBackup()
 backup.initializeBackup()
 
 app.mount('#app')
+
+const trash = useTrash()
+await trash.initializeTrash()
+
+const sync = useSync()
+sync.initializeSync()
+

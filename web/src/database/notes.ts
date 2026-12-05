@@ -19,8 +19,10 @@ export async function createNote(content: string) {
     pinnedAt: null,
   }
 
-  await db.notes.add(note)
-  await registerOperation('create', 'note', id)
+  await db.transaction('rw', db.notes, db.syncOperations, async () => {
+    await db.notes.add(note)
+    await registerOperation('create', 'note', id)
+  })
 }
 
 export async function readNote(id: string): Promise<Note | undefined> {
@@ -34,15 +36,19 @@ export async function updateNote(
   const excludedFields = ['pinnedAt'] as const
   const shouldUpdateModifiedAt = !excludedFields.some((field) => field in changes)
 
-  await db.notes.update(id, {
-    ...changes,
-    ...(shouldUpdateModifiedAt && { modifiedAt: new Date() }),
-  })
+  await db.transaction('rw', db.notes, db.syncOperations, async () => {
+    await db.notes.update(id, {
+      ...changes,
+      ...(shouldUpdateModifiedAt && { modifiedAt: new Date() }),
+    })
 
-  await registerOperation('update', 'note', id)
+    await registerOperation('update', 'note', id)
+  })
 }
 
 export async function deleteNote(id: string) {
-  await db.notes.delete(id)
-  await registerOperation('delete', 'note', id)
+  await db.transaction('rw', db.notes, db.syncOperations, async () => {
+    await db.notes.delete(id)
+    await registerOperation('delete', 'note', id)
+  })
 }
