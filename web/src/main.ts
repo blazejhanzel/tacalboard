@@ -34,14 +34,13 @@ theme.handleSystemThemeChange()
 
 await initializeConfig()
 
-const backup = useBackup()
-backup.initializeBackup()
-
 app.mount('#app')
+
+const backup = useBackup()
+await backup.initializeBackup()
 
 const trash = useTrash()
 await trash.initializeTrash()
 
 const sync = useSync()
 sync.initializeSync()
-

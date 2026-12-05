@@ -31,7 +31,7 @@ const daysSinceBackup = computed(() => {
 <template>
   <div class="container mt-2">
     <Alert v-if="database.backupReminderActive.value" color="yellow" :dismissible="false">
-      <i18n-t keypath="backupAndRestore.backupReminderAlert" tag="span">
+      <i18n-t v-if="daysSinceBackup > 0" keypath="backupAndRestore.backupReminderAlert" tag="span">
         <template #days>
           <strong>
             {{ daysSinceBackup }}
@@ -39,6 +39,7 @@ const daysSinceBackup = computed(() => {
           </strong>
         </template>
       </i18n-t>
+      <template v-else>{{ t('backupAndRestore.backupNeverDoneAlert') }}</template>
     </Alert>
     <h6>{{ t('backupAndRestore.backupHeader') }}</h6>
     <p class="text-body-secondary">{{ t('backupAndRestore.backupHint') }}</p>

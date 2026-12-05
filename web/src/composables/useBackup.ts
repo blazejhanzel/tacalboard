@@ -4,6 +4,10 @@ import { registerOperation } from '@/database/syncOperations'
 import { BackupFileSchema, type BackupFile } from '@/schemas/backupFile'
 import { useNotes } from './useNotes'
 import { lastBackup } from './useAppStates'
+import type { Note } from '@tacalboard/shared'
+import { workingMode } from '@/workingMode'
+
+const { observeNotes, notes } = useNotes()
 
 const BACKUP_REMINDER_INTERVAL = 7 * 24 * 60 * 60 * 1000 // 7 days
 
@@ -12,8 +16,6 @@ const importFile = ref<File | null>(null)
 const backupReminderActive = ref<boolean>(false)
 
 function download() {
-  const { notes } = useNotes()
-
   const data: BackupFile = {
     notes: notes.value,
   }
@@ -67,24 +69,34 @@ async function upload(): Promise<boolean> {
   return true
 }
 
-function checkBackupReminder(): void {
-  const lastBackupAt = lastBackup.state.value
+async function checkBackupReminder(): Promise<void> {
+  if (workingMode !== 'serverless') return
 
-  if (!lastBackupAt || Date.now() - lastBackupAt.getTime() >= BACKUP_REMINDER_INTERVAL) {
-    backupReminderActive.value = true
-  } else {
-    backupReminderActive.value = false
-  }
+  const notes = await new Promise<Note[]>((resolve) => {
+    const subscription = observeNotes().subscribe({
+      next: (value) => {
+        resolve(value)
+        subscription.unsubscribe()
+      },
+    })
+  })
+
+  const lastBackupAt = lastBackup.state.value
+  const neverBackedUp = !lastBackupAt && notes.length >= 10 // If more than 9 notes are in database, display recommendation
+  const backupExpired =
+    lastBackupAt !== null && Date.now() - lastBackupAt.getTime() >= BACKUP_REMINDER_INTERVAL
+
+  backupReminderActive.value = neverBackedUp || backupExpired
 }
 
-function initializeBackup(): void {
+async function initializeBackup(): Promise<void> {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
       checkBackupReminder()
     }
   })
 
-  checkBackupReminder()
+  await checkBackupReminder()
 }
 
 export function useBackup() {

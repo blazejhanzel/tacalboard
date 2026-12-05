@@ -16,6 +16,8 @@ export default {
       'Pozwala pobrać aktualną kopię bazy danych do pliku, dzięki czemu możliwe będzie jej odtworzenie, gdy zajdzie taka potrzeba. W przypadku korzystania z aplikacji w trybie serverless, zaleca się tworzenie kopii każdorazowo po wgraniu lub edycji dużej ilości danych.',
     backupReminderAlert:
       'Ostatnia kopia zapasowa została wykonana {days}. Rozważ ponowne wykonanie kopii, aby zapobiec utracie danych.',
+    backupNeverDoneAlert:
+      'Nigdy nie wykonano kopii zapasowej. Rozważ jej wykonanie, aby zapobiec utracie danych.',
     importAlerts: {
       success: 'Pomyślnie zaimportowano',
       error: 'Wystąpił błąd importowania',

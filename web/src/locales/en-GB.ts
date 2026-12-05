@@ -15,6 +15,8 @@ export default {
     backupHint: `Gives ability to download currently used database to the file, so it can be restored if necessery. In case of using app in serveless mode, it's recommended to create backup every time after creating or editing big amount of data.`,
     backupReminderAlert:
       'The last backup was created {days}. Consider creating a new backup to prevent data loss.',
+    backupNeverDoneAlert:
+      'No backup has ever been created. Consider creating one to prevent data loss.',
     importHint:
       'Select file to the import and click the button to import database to the application.',
     importAlerts: {
