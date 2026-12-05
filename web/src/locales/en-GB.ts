@@ -13,8 +13,8 @@ export default {
     backupButton: 'Download backup file',
     backupHeader: 'Backup to file',
     backupHint: `Gives ability to download currently used database to the file, so it can be restored if necessery. In case of using app in serveless mode, it's recommended to create backup every time after creating or editing big amount of data.`,
-    restoreHeader: 'Restore from file',
-    restoreHint: 'Provides ability to import database from the .json file to the application.',
+    backupReminderAlert:
+      'The last backup was created {days}. Consider creating a new backup to prevent data loss.',
     importHint:
       'Select file to the import and click the button to import database to the application.',
     importAlerts: {
@@ -25,9 +25,12 @@ export default {
       replace: 'Replace existing database',
       append: 'Append to existing database',
     },
+    restoreHeader: 'Restore from file',
+    restoreHint: 'Provides ability to import database from the .json file to the application.',
   },
   common: {
     cancel: 'Cancel',
+    daysAgo: 'day ago | days ago',
     delete: 'Delete',
     deletePermanent: 'Delete permanently',
     edit: 'Edit',

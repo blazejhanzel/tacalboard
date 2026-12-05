@@ -2,6 +2,9 @@
 import { useI18n } from 'vue-i18n'
 import { useBackup } from '@/composables/useBackup'
 import { useToast } from '@/composables/useToast'
+import { lastBackup } from '@/composables/useAppStates'
+import Alert from '@/components/Alert.vue'
+import { computed } from 'vue'
 
 const { t } = useI18n()
 const database = useBackup()
@@ -17,10 +20,26 @@ async function importDatabaseFile() {
   const status = (await database.upload()) ? 'success' : 'error'
   lastToastId = showToast(t('backupAndRestore.importAlerts.' + status), status)
 }
+
+const daysSinceBackup = computed(() => {
+  return lastBackup.state.value
+    ? Math.floor((Date.now() - lastBackup.state.value.getTime()) / (1000 * 60 * 60 * 24))
+    : -1
+})
 </script>
 
 <template>
-  <div class="container">
+  <div class="container mt-2">
+    <Alert v-if="database.backupReminderActive.value" color="yellow" :dismissible="false">
+      <i18n-t keypath="backupAndRestore.backupReminderAlert" tag="span">
+        <template #days>
+          <strong>
+            {{ daysSinceBackup }}
+            {{ $t('common.daysAgo', daysSinceBackup) }}
+          </strong>
+        </template>
+      </i18n-t>
+    </Alert>
     <h6>{{ t('backupAndRestore.backupHeader') }}</h6>
     <p class="text-body-secondary">{{ t('backupAndRestore.backupHint') }}</p>
     <ul class="list-group">

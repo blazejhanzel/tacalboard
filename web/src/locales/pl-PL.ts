@@ -14,8 +14,8 @@ export default {
     backupHeader: 'Kopia zapasowa do pliku',
     backupHint:
       'Pozwala pobrać aktualną kopię bazy danych do pliku, dzięki czemu możliwe będzie jej odtworzenie, gdy zajdzie taka potrzeba. W przypadku korzystania z aplikacji w trybie serverless, zaleca się tworzenie kopii każdorazowo po wgraniu lub edycji dużej ilości danych.',
-    restoreHeader: 'Przywracanie z pliku',
-    restoreHint: 'Pozwala zaimportować bazę danych z pliku .json do aplikacji.',
+    backupReminderAlert:
+      'Ostatnia kopia zapasowa została wykonana {days}. Rozważ ponowne wykonanie kopii, aby zapobiec utracie danych.',
     importAlerts: {
       success: 'Pomyślnie zaimportowano',
       error: 'Wystąpił błąd importowania',
@@ -26,9 +26,12 @@ export default {
       replace: 'Nadpisz istniejącą bazę danych',
       append: 'Dopisz do istniejącej bazy danych',
     },
+    restoreHeader: 'Przywracanie z pliku',
+    restoreHint: 'Pozwala zaimportować bazę danych z pliku .json do aplikacji.',
   },
   common: {
     cancel: 'Anuluj',
+    daysAgo: 'dzień temu | dni temu | dni temu',
     delete: 'Usuń',
     deletePermanent: 'Usuń trwale',
     edit: 'Edytuj',
