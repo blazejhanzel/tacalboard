@@ -45,8 +45,8 @@ onMounted(async () => {
       <IconInbox />
     </NavbarButton>
     <NavbarButton
-      to="/notepad"
-      :label="t('navbar.notepad')"
+      to="/notebooks"
+      :label="t('navbar.notebooks')"
       :style="navWidth ? { width: `${navWidth}px` } : undefined"
     >
       <IconNotepad />

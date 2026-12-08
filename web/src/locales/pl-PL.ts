@@ -71,7 +71,7 @@ export default {
   },
   navbar: {
     dump: 'Stos',
-    notepad: 'Notatnik',
+    notebooks: 'Notatniki',
   },
   sync: {
     workingInOfflineMode: 'Praca w trybie offline',

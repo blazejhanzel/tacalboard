@@ -70,7 +70,7 @@ export default {
   },
   navbar: {
     dump: 'Dump',
-    notepad: 'Notepad',
+    notebooks: 'Notebooks',
   },
   sync: {
     workingInOfflineMode: 'Working in offline mode',

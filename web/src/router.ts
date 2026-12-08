@@ -34,9 +34,9 @@ const router = createRouter({
       },
     },
     {
-      path: '/notepad',
-      name: 'notepad',
-      component: () => import('@/views/NotepadView.vue'),
+      path: '/notebooks',
+      name: 'notebooks',
+      component: () => import('@/views/NotebooksView.vue'),
       meta: {
         bottomBar: 'navbar',
       },
