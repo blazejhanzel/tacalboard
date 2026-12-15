@@ -1,0 +1,16 @@
+{
+    "version": 2,
+    "appenders": {
+        "console": {
+            "type": "console",
+            "layout": {
+                "pattern": "%d{yyyy-MM-dd HH:mm:ss} - %5p - %c{1} - %m%n"
+            }
+        }
+    },
+    "categories": [{
+        "level": "info",
+        "appenders": ["console"],
+        "name": "tacalboard"
+    }]
+}
