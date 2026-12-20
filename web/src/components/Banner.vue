@@ -17,6 +17,8 @@ const typeClass = computed(() => {
     case 'error':
       return 'alert-danger'
   }
+
+  throw Error('Invalid banner type')
 })
 </script>
 

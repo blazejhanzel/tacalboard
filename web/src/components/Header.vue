@@ -23,7 +23,7 @@ const { t } = useI18n()
 const sync = useSync()
 const backup = useBackup()
 
-const props = defineProps<{
+defineProps<{
   isScrolled: boolean
 }>()
 

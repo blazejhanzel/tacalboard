@@ -6,7 +6,7 @@ import IconErrorOutline from '@/components/icons/IconErrorOutline.vue'
 import IconExclamationMark from '@/components/icons/IconExclamationMark.vue'
 import IconInfoOutline from '@/components/icons/IconInfoOutline.vue'
 
-const { toasts, showToast, dismissToast } = useToast()
+const { toasts, dismissToast } = useToast()
 
 function getIcon(icon: ToastIcon) {
   switch (icon) {

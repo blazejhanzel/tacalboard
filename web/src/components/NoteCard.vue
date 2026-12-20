@@ -102,7 +102,7 @@ const dateFormatted = (() => {
   return new Intl.DateTimeFormat(locale.state.value, format).format(note.value.modifiedAt)
 })()
 
-const md = new MarkdownIt({ breaks: true }).use(tasklist as any, { disabled: false })
+const md = new MarkdownIt({ breaks: true }).use(tasklist, { disabled: false })
 const html = computed(() => md.render(note.value.content))
 
 let lastToastId: string | null = null
