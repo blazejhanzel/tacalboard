@@ -1,4 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useHeader } from '@/composables/useHeader'
+
+const header = useHeader()
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -53,6 +56,10 @@ const router = createRouter({
       },
     },
   ],
+})
+
+router.beforeEach(() => {
+  header.clearActions()
 })
 
 export default router

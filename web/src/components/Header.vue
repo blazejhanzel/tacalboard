@@ -15,13 +15,15 @@ import IconCloudOutlineThick from './icons/IconCloudOutlineThick.vue'
 import Badge from './Badge.vue'
 import NotificationDot from './NotificationDot.vue'
 import { useBackup } from '@/composables/useBackup'
+import { useHeader } from '@/composables/useHeader'
 
 const appMetadata = __APP_METADATA__
+const backup = useBackup()
+const { headerActions } = useHeader()
+const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
-const { t } = useI18n()
 const sync = useSync()
-const backup = useBackup()
 
 defineProps<{
   isScrolled: boolean
@@ -48,6 +50,15 @@ function goBack() {
           </button>
           <button v-if="showBackButton" class="btn" @click="goBack">
             <IconGoPrevious />
+          </button>
+          <button
+            v-for="action in headerActions"
+            :key="action.id"
+            class="btn"
+            @click="action.onClick"
+          >
+            <component v-if="action.icon" :is="action.icon" />
+            <span v-if="action.label">{{ action.label }}</span>
           </button>
         </div>
         <div class="col-8 p-0 text-center">
