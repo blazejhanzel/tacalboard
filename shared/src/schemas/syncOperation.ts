@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const OperationSchema = z.enum(["create", "update", "delete"]);
-export const EntityTypeSchema = z.enum(["note"]);
+export const EntityTypeSchema = z.enum(["note", "notebook"]);
 
 export const SyncOperationSchema = z.object({
   id: z.number(),

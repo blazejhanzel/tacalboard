@@ -1,7 +1,7 @@
 // IndexedDB access is provided by Dexie.js library
 
 import { Dexie, type EntityTable } from 'dexie'
-import type { Note, SyncOperation } from '@tacalboard/shared'
+import type { Note, Notebook, SyncOperation } from '@tacalboard/shared'
 
 interface KeyValuePair {
   key: string
@@ -9,6 +9,7 @@ interface KeyValuePair {
 }
 
 export const db = new Dexie('tacalboard') as Dexie & {
+  notebooks: EntityTable<Notebook, 'id'>
   notes: EntityTable<Note, 'id'>
   syncOperations: EntityTable<SyncOperation, 'id'>
   appStates: EntityTable<KeyValuePair, 'key'>
@@ -45,5 +46,19 @@ db.version(3)
     await tx.table('notes').toCollection().modify({
       pinnedAt: null,
       trashedAt: null,
+    })
+  })
+
+// Implemented notebooks
+db.version(4)
+  .stores({
+    appStates: 'key',
+    notebooks: 'id, title',
+    notes: 'id, createdAt, modifiedAt, trashedAt, pinnedAt, notebookId',
+    syncOperations: '++id, [entityType+entityId]',
+  })
+  .upgrade(async (tx) => {
+    await tx.table('notes').toCollection().modify({
+      notebookId: null,
     })
   })

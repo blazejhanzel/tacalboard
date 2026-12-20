@@ -17,6 +17,7 @@ export async function createNote(content: string) {
     modifiedAt: now,
     trashedAt: null,
     pinnedAt: null,
+    notebookId: null,
   }
 
   await db.transaction('rw', db.notes, db.syncOperations, async () => {
